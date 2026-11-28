@@ -1,0 +1,242 @@
+{
+  "info": {
+    "name": "BulkFollows API",
+    "description": "Complete Postman collection for the BulkFollows SMM Panel API v2.\n\nFull docs: https://github.com/BulkFollows/api-docs\n\nSetup:\n1. Import this collection into Postman.\n2. Set the collection variable `api_key` to your BulkFollows API key (Account → API).\n3. Test with 'Balance' — it's free to call.\n\nAll requests use POST with `application/x-www-form-urlencoded`.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://bulkfollows.com/api/v2",
+      "type": "string"
+    },
+    {
+      "key": "api_key",
+      "value": "YOUR_API_KEY_HERE",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Account",
+      "item": [
+        {
+          "name": "Balance",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "key", "value": "{{api_key}}", "type": "text" },
+                { "key": "action", "value": "balance", "type": "text" }
+              ]
+            },
+            "url": { "raw": "{{base_url}}", "host": ["{{base_url}}"] },
+            "description": "Returns your account balance and currency. Free to call."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Services",
+      "item": [
+        {
+          "name": "List Services",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "key", "value": "{{api_key}}", "type": "text" },
+                { "key": "action", "value": "services", "type": "text" }
+              ]
+            },
+            "url": { "raw": "{{base_url}}", "host": ["{{base_url}}"] },
+            "description": "Returns the complete service catalogue. Free to call."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Add Order (Default)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "key", "value": "{{api_key}}", "type": "text" },
+                { "key": "action", "value": "add", "type": "text" },
+                { "key": "service", "value": "1", "type": "text", "description": "Replace with a real service ID" },
+                { "key": "link", "value": "https://example.com/profile", "type": "text" },
+                { "key": "quantity", "value": "1000", "type": "text" }
+              ]
+            },
+            "url": { "raw": "{{base_url}}", "host": ["{{base_url}}"] },
+            "description": "Standard order: service, link, quantity."
+          }
+        },
+        {
+          "name": "Add Order (Custom Comments)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "key", "value": "{{api_key}}", "type": "text" },
+                { "key": "action", "value": "add", "type": "text" },
+                { "key": "service", "value": "1", "type": "text" },
+                { "key": "link", "value": "https://example.com/post", "type": "text" },
+                { "key": "comments", "value": "Nice post\\nGreat content\\nLove this", "type": "text", "description": "Newline-separated list" }
+              ]
+            },
+            "url": { "raw": "{{base_url}}", "host": ["{{base_url}}"] }
+          }
+        },
+        {
+          "name": "Add Order (Drip Feed)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "key", "value": "{{api_key}}", "type": "text" },
+                { "key": "action", "value": "add", "type": "text" },
+                { "key": "service", "value": "1", "type": "text" },
+                { "key": "link", "value": "https://example.com/post", "type": "text" },
+                { "key": "quantity", "value": "1000", "type": "text" },
+                { "key": "runs", "value": "10", "type": "text", "description": "How many times to run" },
+                { "key": "interval", "value": "60", "type": "text", "description": "Minutes between runs" }
+              ]
+            },
+            "url": { "raw": "{{base_url}}", "host": ["{{base_url}}"] }
+          }
+        },
+        {
+          "name": "Order Status",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "key", "value": "{{api_key}}", "type": "text" },
+                { "key": "action", "value": "status", "type": "text" },
+                { "key": "order", "value": "12345", "type": "text" }
+              ]
+            },
+            "url": { "raw": "{{base_url}}", "host": ["{{base_url}}"] }
+          }
+        },
+        {
+          "name": "Multiple Orders Status",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "key", "value": "{{api_key}}", "type": "text" },
+                { "key": "action", "value": "status", "type": "text" },
+                { "key": "orders", "value": "12345,12346,12347", "type": "text", "description": "Up to 100 comma-separated order IDs" }
+              ]
+            },
+            "url": { "raw": "{{base_url}}", "host": ["{{base_url}}"] }
+          }
+        },
+        {
+          "name": "Cancel Orders",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "key", "value": "{{api_key}}", "type": "text" },
+                { "key": "action", "value": "cancel", "type": "text" },
+                { "key": "orders", "value": "12345,12346", "type": "text", "description": "Only works where cancel=true on service" }
+              ]
+            },
+            "url": { "raw": "{{base_url}}", "host": ["{{base_url}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Refills",
+      "item": [
+        {
+          "name": "Create Refill",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "key", "value": "{{api_key}}", "type": "text" },
+                { "key": "action", "value": "refill", "type": "text" },
+                { "key": "order", "value": "12345", "type": "text" }
+              ]
+            },
+            "url": { "raw": "{{base_url}}", "host": ["{{base_url}}"] }
+          }
+        },
+        {
+          "name": "Create Multiple Refills",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "key", "value": "{{api_key}}", "type": "text" },
+                { "key": "action", "value": "refill", "type": "text" },
+                { "key": "orders", "value": "12345,12346,12347", "type": "text" }
+              ]
+            },
+            "url": { "raw": "{{base_url}}", "host": ["{{base_url}}"] }
+          }
+        },
+        {
+          "name": "Refill Status",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "key", "value": "{{api_key}}", "type": "text" },
+                { "key": "action", "value": "refill_status", "type": "text" },
+                { "key": "refill", "value": "999", "type": "text" }
+              ]
+            },
+            "url": { "raw": "{{base_url}}", "host": ["{{base_url}}"] }
+          }
+        },
+        {
+          "name": "Multiple Refill Status",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "key", "value": "{{api_key}}", "type": "text" },
+                { "key": "action", "value": "refill_status", "type": "text" },
+                { "key": "refills", "value": "999,1000,1001", "type": "text" }
+              ]
+            },
+            "url": { "raw": "{{base_url}}", "host": ["{{base_url}}"] }
+          }
+        }
+      ]
+    }
+  ]
+}
